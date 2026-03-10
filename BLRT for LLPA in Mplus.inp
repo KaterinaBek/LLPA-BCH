@@ -1,0 +1,52 @@
+TITLE: Comparing class (K) vs K-1 models (one less class) with BLRT
+
+!example for 6 vs 5 classes 
+!the loglikelihood of the k-1 model should be saved in advance
+
+DATA:
+  FILE = fem.irr.csv;
+
+VARIABLE:
+  NAMES = id irr7 irr10 irr13 irr15 irr25p irr25s;
+  USEVARIABLES = id irr7 irr10 irr13 irr15 irr25p irr25s;
+  IDVARIABLE = id;
+  MISSING = ALL (-999);
+
+!example for 6 class (k) vs 5 class (k-1) models
+
+  CLASSES = c(6);
+
+ANALYSIS:
+  TYPE = MIXTURE; 
+  ESTIMATOR = ML; 
+  STARTS = 0; 
+  PROCESSORS = 8(STARTS); 
+  
+  !can start with something lower and increase if needed
+  LRTSTARTS = 0 0 300 100; 
+  OPTSEED = 476204; !loglikelihood from the k-1 model
+  
+MODEL:
+%OVERALL%
+
+  %C#1% 
+   [irr7-irr15 irr25p irr25s];
+  
+  %C#2%  
+   [irr7-irr15 irr25p irr25s];
+    
+  %C#3%  
+   [irr7-irr15 irr25p irr25s];      
+    
+  %C#4%  
+   [irr7-irr15 irr25p irr25s];   
+    
+  %C#5%  
+   [irr7-irr15 irr25p irr25s];   
+    
+  %C#6%  
+   [irr7-irr15 irr25p irr25s];   
+   
+    
+OUTPUT:
+ tech14; !output for BLRT test

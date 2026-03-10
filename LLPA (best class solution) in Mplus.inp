@@ -1,0 +1,76 @@
+TITLE: LLPA to identify classes N - fem model
+
+DATA:
+  FILE = fem.irr.csv;
+
+VARIABLE:
+   NAMES = id irr7 irr10 irr13 irr15 irr25p irr25s;
+  USEVARIABLES = id irr7 irr10 irr13 irr15 irr25p irr25s;
+  IDVARIABLE = id;
+  MISSING = ALL (-999);
+
+!check iteratively - example for 6classes
+
+  !CLASSES = c(1);
+  !CLASSES = c(2);
+  !CLASSES = c(3); 
+  !CLASSES = c(4);
+  !CLASSES = c(5);
+  CLASSES = c(6);
+  !CLASSES = c(7);
+ ! CLASSES = c(8);
+   !CLASSES = c(9);
+
+ANALYSIS:
+  TYPE = MIXTURE; 
+  ESTIMATOR = ML;  
+  STARTS = 2000 500; 
+  PROCESSORS = 8(STARTS); 
+  
+  !specify accordingly
+  STITERATIONS= 200;
+  
+
+MODEL:
+%OVERALL%
+
+  %C#1% 
+   [irr7-irr15 irr25p irr25s];
+  
+  %C#2%  
+   [irr7-irr15 irr25p irr25s];
+    
+  %C#3%  
+   [irr7-irr15 irr25p irr25s];      
+    
+  %C#4%  
+   [irr7-irr15 irr25p irr25s];   
+    
+  %C#5%  
+   [irr7-irr15 irr25p irr25s];   
+    
+  %C#6%  
+   [irr7-irr15 irr25p irr25s];   
+   
+ !%C#7%  
+  ![irr7-irr15 irr25p irr25s];   
+   
+  !%C#8%  
+  ! [irr7-irr15 irr25p irr25s];   
+   
+!  %C#9%  
+  ! [irr7-irr15 irr25p irr25s];  
+    
+    
+OUTPUT:
+  CINTERVAL; 
+  RESIDUAL;
+  TECH4; 
+  TECH1;
+
+  
+PLOT: TYPE = PLOT3; 
+  SERIES = irr7(1) irr10(2) irr13(3) irr15(4) irr25p (5) irr25s(6); 
+  
+SAVEDATA: FILE = fem.6class.dat;
+SAVE = CPROB; !class probabilities

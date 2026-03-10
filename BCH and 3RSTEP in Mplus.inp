@@ -1,0 +1,45 @@
+TITLE: BCH/3RSTEP for associations between covariates and profiles (LLPA)
+
+DATA:
+  FILE = fem.irr.csv;
+
+VARIABLE:
+  NAMES = id irr7 irr10 irr13 irr15 irr25p irr25s 
+  odd7 cd7 adhd7 asd7 mdd7 odd15 cd15 adhd15 asd13 
+  mdd15 asb25 adhd25 asd25 mdd25 iq sen mumasb dadasb 
+  confl apgar lbw preterm mummdd dadmdd events16 events25
+  adhdpg asdpg mddpg apgs lbws prets;
+
+  USEVARIABLES = irr7 irr10 irr13 irr15 irr25p irr25s; !class variables
+  IDVARIABLE = id;
+  MISSING = ALL (-999);
+  CLASSES = c(6); !identify best class solution in advance
+  
+  !variables to test as covariates go in the auxiliary comamand
+  
+  !BCH: use to test associations with BCH
+  AUXILIARY = odd7 (bch) cd7 (bch) adhd7 (bch) 
+  asd7 (bch) mdd7 (bch) odd15 (bch) cd15 (bch)
+  adhd15 (bch) asd13 (bch) mdd15 (bch) asb25 (bch)
+  adhd25 (bch) asd25 (bch) mdd25 (bch) iq (bch)
+  sen (bch) mumasb (bch) dadasb (bch) confl (bch)
+  apgar (bch) lbw (bch) preterm (bch) mummdd (bch) 
+  dadmdd (bch) events16 (bch) events25 (bch)
+  adhdpg (bch) asdpg (bch) mddpg (bch) apgs (bch)
+  lbws (bch) prets (bch);
+ 
+  !3-step approach (R3STEP): use to test associations with R3STEP
+  AUXILIARY = adhdpg (R3STEP) mddpg (R3STEP) ;
+  
+ANALYSIS:
+  TYPE = MIXTURE; !LLPA model
+  ESTIMATOR = ML;
+  STARTS = 2000 500;
+  PROCESSORS = 8;
+
+
+   
+
+
+
+  
